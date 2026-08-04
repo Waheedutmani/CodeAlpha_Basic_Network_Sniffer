@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — SnifferX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="brand-text"><span class="name">SNIFFERX</span><span class="tag">NETWORK ANALYZER &amp; SNIFFER</span></div>
+    </div>
+    <div class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="features.html">Features</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="docs.html" class="active">Docs</a>
+      <a href="download.html">Download</a>
+    </div>
+    <div class="status-pill"><span class="dot"></span>Sniffing Traffic...</div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow">Architecture &amp; reference</div>
+    <h1>How it's built.</h1>
+    <p>One responsibility per module — capture, parsing, filtering, alerting, statistics, display, and export are all isolated, tested independently, and wired together in <code style="color:var(--purple); font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:5px;">capture.py</code>.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section style="padding-top:0;">
+    <div class="section-eyebrow">System architecture</div>
+    <h2>Module map</h2>
+    <p class="lede">Data flows one direction: raw packets in, structured records out, filtered and screened for threats, then displayed and optionally exported.</p>
+    <div class="panel" style="padding:20px; margin-top:20px;">
+      <img src="assets/architecture.png" alt="Architecture diagram" class="doc-img">
+    </div>
+    <div class="img-caption">main.py → capture.py → parser.py → filters.py → alerts.py → statistics.py → dashboard.py → exporter.py</div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Execution flow</div>
+    <h2>What happens per packet</h2>
+    <p class="lede">Every captured packet passes through the same pipeline before it's shown or counted.</p>
+    <div class="panel" style="padding:20px; margin-top:20px; max-width:520px; margin-left:auto; margin-right:auto;">
+      <img src="assets/flowchart.png" alt="Execution flowchart" class="doc-img">
+    </div>
+    <div class="img-caption">Full execution flow, start to export</div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Reference</div>
+    <h2>Module responsibilities</h2>
+    <div class="panel" style="margin-top:20px; overflow:hidden;">
+      <table>
+        <thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td>main.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">CLI argument parsing and interactive menu; entry point.</td></tr>
+          <tr><td>capture.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Orchestrates the live sniff loop, tying together every other module.</td></tr>
+          <tr><td>parser.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Converts raw Scapy packets into structured PacketInfo records.</td></tr>
+          <tr><td>filters.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Applies protocol / host / port filters to parsed packets.</td></tr>
+          <tr><td>alerts.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Sliding-window detection of port scans, SYN floods, ICMP floods.</td></tr>
+          <tr><td>statistics.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Tracks running counts, byte totals, and throughput.</td></tr>
+          <tr><td>dashboard.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Renders the live Rich table, banner, alerts, and summary panel.</td></tr>
+          <tr><td>exporter.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Writes captured data to CSV, JSON, PCAP, or HTML.</td></tr>
+          <tr><td>html_report.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Builds a self-contained HTML report with inline SVG charts.</td></tr>
+          <tr><td>logger.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Configures file-based logging for sessions, alerts, and exports.</td></tr>
+          <tr><td>config.py / utils.py</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Shared constants (incl. alert thresholds) and small helpers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Testing</div>
+    <h2>43 unit tests, verified on every push</h2>
+    <p class="lede">Covers payload decoding, protocol identification, all three filter types, all three alert types (including cooldown and window-expiry behavior), statistics tracking, and HTML report generation.</p>
+    <div class="cmd-list" style="margin-top:18px;">
+      <div class="cmd-item panel"><span class="prompt">$</span><span>pytest tests/ -v</span><span class="cmd-comment">run the full suite locally</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Full write-up</div>
+    <h2>Project report</h2>
+    <p class="lede">A 10-page PDF covering objectives, architecture, implementation decisions, challenges and how they were resolved, and future enhancements.</p>
+    <div class="cta-row" style="margin-top:16px;">
+      <a href="assets/report.pdf" class="btn btn-primary" target="_blank">Open report.pdf →</a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <h2>Ready to run it?</h2>
+    <p>Full install and CLI reference on the download page.</p>
+    <div class="cta-row">
+      <a href="download.html" class="btn btn-primary">Get started →</a>
+      <a href="alerts.html" class="btn btn-ghost">Security alerts →</a>
+    </div>
+    <div class="footer-meta">
+      <span>Waheed Ullah — BSCS, University of Malakand</span>
+      <span>CodeAlpha_Basic_Network_Sniffer</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

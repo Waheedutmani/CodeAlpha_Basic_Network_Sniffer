@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download &amp; Setup — SnifferX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="brand-text"><span class="name">SNIFFERX</span><span class="tag">NETWORK ANALYZER &amp; SNIFFER</span></div>
+    </div>
+    <div class="links">
+      <a href="index.html">Dashboard</a>
+      <a href="features.html">Features</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html" class="active">Download</a>
+    </div>
+    <div class="status-pill"><span class="dot"></span>Sniffing Traffic...</div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow">Get running in minutes</div>
+    <h1>Download &amp; setup.</h1>
+    <p>Works on Windows, Linux, and macOS. Windows needs one extra driver install (Npcap) — everything else is a standard Python project.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section style="padding-top:0;">
+    <div class="section-eyebrow">Source</div>
+    <h2>Get the code</h2>
+    <div class="cta-row" style="margin-top:16px;">
+      <a href="#" class="btn btn-primary">Clone on GitHub →</a>
+      <a href="#" class="btn btn-ghost">Download ZIP</a>
+    </div>
+    <p class="lede" style="margin-top:16px;">MIT licensed. CI badge on the repo shows the test suite passing on every push, across Python 3.10–3.12.</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Setup</div>
+    <h2>Installation</h2>
+    <div class="panel" style="margin-top:14px; padding:6px 22px;">
+      <div class="step-list">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="step-body">
+            <h3>Install Npcap <span style="color:var(--text-faint); font-weight:400;">(Windows only)</span></h3>
+            <p>Download from <code>npcap.com</code> and install with "WinPcap API-compatible Mode" checked — Scapy needs this driver for raw packet access on Windows.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div class="step-body">
+            <h3>Clone the repository</h3>
+            <p><code>git clone https://github.com/&lt;your-username&gt;/CodeAlpha_Basic_Network_Sniffer.git</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div class="step-body">
+            <h3>Install dependencies</h3>
+            <p><code>pip install -r requirements.txt</code> — installs Scapy, Rich, and pytest.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div class="step-body">
+            <h3>Run as Administrator / with sudo</h3>
+            <p>Raw packet capture needs elevated privileges on every OS. Windows: run your terminal as Administrator. Linux/macOS: prefix with <code>sudo</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Try it</div>
+    <h2>Common commands</h2>
+    <div class="cmd-list" style="margin-top:18px;">
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py</span><span class="cmd-comment">interactive menu mode</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py --no-menu -c 50</span><span class="cmd-comment">capture 50 packets, no filters</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py --no-menu -c 100 -p TCP --export csv</span><span class="cmd-comment">TCP only, export CSV</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py --no-menu -c 30 --host 8.8.8.8 --export json</span><span class="cmd-comment">filter by host</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py --no-menu -c 50 --port 443 --export pcap</span><span class="cmd-comment">filter by port, save for Wireshark</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>python main.py --no-menu -c 50 --export html</span><span class="cmd-comment">generate a visual HTML report</span></div>
+      <div class="cmd-item panel"><span class="prompt">$</span><span>pytest tests/ -v</span><span class="cmd-comment">run the full test suite</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Reference</div>
+    <h2>CLI flags</h2>
+    <div class="panel" style="margin-top:20px; overflow:hidden;">
+      <table>
+        <thead><tr><th>Flag</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>-c, --count</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Number of packets to capture</td></tr>
+          <tr><td>-p, --protocol</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Filter by protocol (TCP, UDP, ICMP, DNS, HTTP, HTTPS)</td></tr>
+          <tr><td>--host</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Filter by source or destination IP</td></tr>
+          <tr><td>--port</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Filter by source or destination port</td></tr>
+          <tr><td>-i, --interface</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Network interface to sniff on</td></tr>
+          <tr><td>--export</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Export format: csv, json, pcap, or html</td></tr>
+          <tr><td>--no-menu</td><td style="font-family:Inter,sans-serif; color:var(--text-dim);">Skip the interactive menu, capture immediately</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">Requirements</div>
+    <h2>What you need</h2>
+    <div class="card-grid" style="margin-top:20px;">
+      <div class="stat-card panel"><div class="label">Python</div><div class="value">3.10+</div></div>
+      <div class="stat-card panel"><div class="label">OS</div><div class="value" style="font-size:18px;">Win / Linux / macOS</div></div>
+      <div class="stat-card panel"><div class="label">Privileges</div><div class="value" style="font-size:18px;">Admin / sudo</div></div>
+      <div class="stat-card panel"><div class="label">License</div><div class="value">MIT</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <h2>Questions about how it works?</h2>
+    <p>Architecture diagrams, module reference, and the full project report.</p>
+    <div class="cta-row">
+      <a href="docs.html" class="btn btn-primary">Read the docs →</a>
+      <a href="features.html" class="btn btn-ghost">Back to features</a>
+    </div>
+    <div class="footer-meta">
+      <span>Waheed Ullah — BSCS, University of Malakand</span>
+      <span>CodeAlpha_Basic_Network_Sniffer</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

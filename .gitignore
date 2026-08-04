@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Captured traffic and logs (can contain sensitive data - don't commit)
+exports/*.csv
+exports/*.json
+exports/*.pcap
+exports/*.html
+logs/*.log
+
+# Keep the folders themselves in git
+!exports/.gitkeep
+!logs/.gitkeep
+!screenshots/.gitkeep
+
+# Virtual environment
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

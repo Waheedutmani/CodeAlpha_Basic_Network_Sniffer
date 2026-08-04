@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnifferX — Network Analyzer &amp; Sniffer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="brand-text"><span class="name">SNIFFERX</span><span class="tag">NETWORK ANALYZER &amp; SNIFFER</span></div>
+    </div>
+    <div class="links">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="features.html">Features</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+    </div>
+    <div class="status-pill"><span class="dot"></span>Sniffing Traffic...</div>
+  </div>
+</nav>
+
+<div class="wrap" style="padding-top:32px;">
+  <div style="margin-bottom:28px;">
+    <div class="page-eyebrow">CodeAlpha Cyber Security Internship — Task 1</div>
+    <h1 style="font-size:28px;">Live capture. Instant classification. Real alerts.</h1>
+    <p style="color:var(--text-dim); font-size:15px; max-width:60ch; margin-top:8px;">This is a live-look simulation of the sniffer's dashboard interface. Configure a capture, watch traffic stream in, and inspect any packet's headers and payload.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="display:grid; grid-template-columns: 340px 1fr; gap:20px; align-items:start;">
+
+    <!-- LEFT COLUMN -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="panel">
+        <div class="panel-header">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Sniffer Configuration
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label>Network Interface</label>
+            <select id="ifaceSelect">
+              <option>Default Interface (Let OS choose)</option>
+              <option>Ethernet 0</option>
+              <option>Wi-Fi</option>
+              <option>Loopback</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>BPF Filter Expression</label>
+            <input type="text" placeholder="e.g. tcp, udp, port 80, icmp" id="bpfInput">
+          </div>
+          <button class="btn btn-danger btn-block" id="toggleBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+            Stop Capturing
+          </button>
+          <div style="height:10px;"></div>
+          <button class="btn btn-ghost btn-block" id="clearBtn">Clear Feed</button>
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;" id="exportPcapBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export PCAP
+            </button>
+            <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;" id="exportCsvBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+          Traffic Analysis
+        </div>
+        <div class="panel-body">
+          <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="stat-card panel" style="padding:14px 16px;">
+              <div class="label">Total Packets</div>
+              <div class="value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card panel" style="padding:14px 16px;">
+              <div class="label">Data Volume</div>
+              <div class="value" id="statVolume">0 B</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg width="110" height="110" viewBox="0 0 110 110" id="donutChart">
+              <circle cx="55" cy="55" r="42" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+            </svg>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="panel">
+        <div class="panel-header">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Live Traffic Stream
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>ID</th><th>Time</th><th>Protocol</th><th>Source</th><th>Destination</th><th>Len</th></tr></thead>
+            <tbody id="trafficBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div class="panel">
+          <div class="panel-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4M15 3h4a2 2 0 012 2v4M9 21H5a2 2 0 01-2-2v-4M15 21h4a2 2 0 002-2v-4"/></svg>
+            Parsed Protocol Headers
+          </div>
+          <div class="panel-body" id="headersBody" style="min-height:160px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--text-faint); font-size:13px;">
+            Select a packet from the feed to dissect and inspect header fields.
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+            Raw Payload Hex / ASCII Dump
+          </div>
+          <div class="panel-body" id="hexBody" style="min-height:160px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--text-faint); font-size:13px;">
+            Select a packet from the feed to inspect payload hex data.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-eyebrow">This is a demo</div>
+    <h2>Want the real thing?</h2>
+    <p class="lede">This page simulates the sniffer's dashboard look with synthetic traffic. The actual tool runs in your terminal, capturing real packets from your network interface.</p>
+    <div class="cta-row" style="margin-top:16px;">
+      <a href="download.html" class="btn btn-primary">Get started →</a>
+      <a href="features.html" class="btn btn-ghost">See all features</a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <h2>Read the code, or watch it run.</h2>
+    <p>Built as Task 1 of the CodeAlpha Cyber Security Internship.</p>
+    <div class="cta-row">
+      <a href="download.html" class="btn btn-primary">View source on GitHub →</a>
+      <a href="docs.html" class="btn btn-ghost">Read the docs</a>
+    </div>
+    <div class="footer-meta">
+      <span>Waheed Ullah — BSCS, University of Malakand</span>
+      <span>CodeAlpha_Basic_Network_Sniffer</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const PROTOS = [
+  { name: "TCP", cls: "badge-tcp", color: "#34d399" },
+  { name: "UDP", cls: "badge-udp", color: "#60a5fa" },
+  { name: "DNS", cls: "badge-dns", color: "#c084fc" },
+  { name: "HTTPS", cls: "badge-https", color: "#fbbf24" },
+  { name: "ICMP", cls: "badge-icmp", color: "#f87171" },
+];
+const SAMPLE_IPS = ["192.168.1.10","104.18.41.41","151.101.142.172","8.8.8.8","172.217.16.14","10.0.0.5"];
+
+let packets = [];
+let capturing = true;
+let totalBytes = 0;
+let idCounter = 0;
+let protoCounts = {};
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randPort() { return randInt(1024, 65000); }
+function randIp() { return SAMPLE_IPS[randInt(0, SAMPLE_IPS.length - 1)]; }
+function nowTime() {
+  const d = new Date();
+  return d.toTimeString().split(' ')[0] + '.' + String(d.getMilliseconds()).padStart(3,'0');
+}
+
+function addPacket() {
+  const proto = PROTOS[randInt(0, PROTOS.length - 1)];
+  const size = randInt(64, 1500);
+  idCounter++;
+  const pkt = {
+    id: idCounter, time: nowTime(), proto: proto.name, cls: proto.cls,
+    src: `${randIp()}:${randPort()}`, dst: `${randIp()}:${randPort()}`, len: size,
+  };
+  packets.unshift(pkt);
+  if (packets.length > 40) packets.pop();
+  totalBytes += size;
+  protoCounts[proto.name] = (protoCounts[proto.name] || 0) + 1;
+  renderTable();
+  renderStats();
+  renderDonut();
+}
+
+function renderTable() {
+  const body = document.getElementById('trafficBody');
+  body.innerHTML = packets.slice(0, 12).map(p => `
+    <tr onclick="inspectPacket(${p.id})" style="cursor:pointer;">
+      <td>#${p.id}</td><td>${p.time}</td>
+      <td><span class="badge ${p.cls}">${p.proto}</span></td>
+      <td>${p.src}</td><td>${p.dst}</td><td>${p.len}</td>
+    </tr>`).join('');
+}
+
+function renderStats() {
+  document.getElementById('statTotal').textContent = packets.length ? idCounter : 0;
+  const kb = totalBytes / 1024;
+  document.getElementById('statVolume').textContent = kb < 1024 ? kb.toFixed(2) + ' KB' : (kb/1024).toFixed(2) + ' MB';
+}
+
+function renderDonut() {
+  const total = Object.values(protoCounts).reduce((a,b) => a+b, 0) || 1;
+  const svg = document.getElementById('donutChart');
+  const legend = document.getElementById('donutLegend');
+  let offset = 0;
+  const r = 42, circ = 2 * Math.PI * r;
+  let circles = `<circle cx="55" cy="55" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>`;
+  let legendHtml = '';
+  PROTOS.forEach(p => {
+    const count = protoCounts[p.name] || 0;
+    if (!count) return;
+    const frac = count / total;
+    const dash = frac * circ;
+    circles += `<circle cx="55" cy="55" r="${r}" fill="none" stroke="${p.color}" stroke-width="14"
+      stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 55 55)" stroke-linecap="butt"/>`;
+    offset += dash;
+    legendHtml += `<div class="item"><span class="swatch" style="background:${p.color}"></span>${p.name} (${count})</div>`;
+  });
+  svg.innerHTML = circles;
+  legend.innerHTML = legendHtml || '<div class="item" style="color:var(--text-faint)">No traffic yet</div>';
+}
+
+function inspectPacket(id) {
+  const p = packets.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('headersBody').innerHTML = `
+    <div style="text-align:left; width:100%; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:2;">
+      <div><span style="color:var(--text-faint)">Protocol:</span> <span class="badge ${p.cls}">${p.proto}</span></div>
+      <div><span style="color:var(--text-faint)">Source:</span> ${p.src}</div>
+      <div><span style="color:var(--text-faint)">Destination:</span> ${p.dst}</div>
+      <div><span style="color:var(--text-faint)">Length:</span> ${p.len} bytes</div>
+      <div><span style="color:var(--text-faint)">TTL:</span> 64</div>
+    </div>`;
+  const hex = Array.from({length: 32}, () => randInt(0,255).toString(16).padStart(2,'0')).join(' ');
+  document.getElementById('hexBody').innerHTML = `
+    <div style="text-align:left; width:100%; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); line-height:1.9; word-break:break-all;">${hex}</div>`;
+}
+
+document.getElementById('toggleBtn').addEventListener('click', function() {
+  capturing = !capturing;
+  this.className = capturing ? 'btn btn-danger btn-block' : 'btn btn-primary btn-block';
+  this.innerHTML = capturing
+    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg> Stop Capturing'
+    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start Capturing';
+  document.querySelector('.status-pill').style.color = capturing ? 'var(--green)' : 'var(--text-faint)';
+  document.querySelector('.status-pill').innerHTML = capturing
+    ? '<span class="dot"></span>Sniffing Traffic...'
+    : '<span class="dot" style="background:var(--text-faint); box-shadow:none; animation:none;"></span>Paused';
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  packets = []; totalBytes = 0; idCounter = 0; protoCounts = {};
+  renderTable(); renderStats(); renderDonut();
+  document.getElementById('headersBody').innerHTML = 'Select a packet from the feed to dissect and inspect header fields.';
+  document.getElementById('hexBody').innerHTML = 'Select a packet from the feed to inspect payload hex data.';
+});
+
+document.getElementById('exportPcapBtn').addEventListener('click', () => alert('In the real CLI tool: python main.py --export pcap'));
+document.getElementById('exportCsvBtn').addEventListener('click', () => alert('In the real CLI tool: python main.py --export csv'));
+
+renderDonut();
+setInterval(() => { if (capturing) addPacket(); }, 750);
+for (let i = 0; i < 6; i++) addPacket();
+</script>
+
+</body>
+</html>
