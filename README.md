@@ -1,6 +1,6 @@
 # CodeAlpha_Basic_Network_Sniffer
 
-[![Tests](https://github.com/<your-username>/CodeAlpha_Basic_Network_Sniffer/actions/workflows/tests.yml/badge.svg)](https://github.com/<your-username>/CodeAlpha_Basic_Network_Sniffer/actions/workflows/tests.yml)
+[![Tests](https://github.com/Waheedutmani/CodeAlpha_Basic_Network_Sniffer/actions/workflows/tests.yml/badge.svg)](https://github.com/Waheedutmani/CodeAlpha_Basic_Network_Sniffer/actions/workflows/tests.yml)
 
 A modular, production-style network packet sniffer built for the **CodeAlpha Cyber Security Internship (Task 1)**. It captures live traffic, identifies protocols (including application-layer protocols like DNS/HTTP/HTTPS), filters by protocol, host, or port, displays results in a live colorized terminal dashboard with real-time security alerts, and exports to CSV, JSON, PCAP, or a self-contained HTML report.
 
